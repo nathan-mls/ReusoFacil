@@ -105,8 +105,8 @@ function renderArticles() {
   const maisArticles = list.filter(a => !listaTitles.has(a.title)).slice(0, 3);
 
   listaEl.innerHTML = listaArticles.map(a => `
-    <button class="item-artigo" data-id="${a.id}" data-title="${escHtml(a.title)}">
-      <div class="item-icon" aria-hidden="true">${escHtml(a.emoji)}</div>
+    <button class="item-artigo" data-id="${a.id}" data-title="${escHtml(a.title)}" title="Ler: ${escHtml(a.title)}">
+      <div class="item-icon" aria-hidden="true" title="${escHtml(a.cat)}">${escHtml(a.emoji)}</div>
       <div class="item-info">
         <div class="item-meta">${escHtml(a.cat)} <span>· ${escHtml(a.read)}</span></div>
         <div class="item-titulo">${escHtml(a.title)}</div>
@@ -116,8 +116,8 @@ function renderArticles() {
   `).join('');
 
   cardsMaisEl.innerHTML = maisArticles.map(a => `
-    <button class="card-mais" data-id="${a.id}" data-title="${escHtml(a.title)}">
-      <div class="card-mais-img" aria-hidden="true">
+    <button class="card-mais" data-id="${a.id}" data-title="${escHtml(a.title)}" title="Ler: ${escHtml(a.title)}">
+      <div class="card-mais-img" aria-hidden="true" title="${escHtml(a.cat)}">
         <div class="card-mais-img-badge">${escHtml(a.emoji)} ${escHtml(a.cat).toUpperCase()}</div>
       </div>
       <div class="card-mais-body">

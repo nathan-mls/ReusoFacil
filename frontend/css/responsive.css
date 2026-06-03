@@ -32,7 +32,6 @@
   .cat-stats      { padding: 24px 40px 0; }
   .cat-tips-section { padding: 36px 40px 60px; }
 
-  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .fav-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -57,7 +56,6 @@
   .impacto-main   { overflow: visible; padding: var(--space-lg); }
   .impacto-header { flex-direction: column; align-items: flex-start; }
   .progresso-big  { font-size: 36px; }
-  .cats-progress-grid { grid-template-columns: repeat(2, 1fr); }
 
   .fav-main        { overflow: visible; padding: 0 var(--space-lg) 0; }
   .fav-grid-wrapper { overflow: visible; }
@@ -132,8 +130,7 @@
   .cadastro-form-box { max-width: 100%; width: 100%; }
   .cadastro-form-box h1 { font-size: var(--text-xl); }
 
-  .impacto-main    { padding: var(--space-md); }
-  .conquistas-grid { grid-template-columns: repeat(2, 1fr); }
+  .impacto-main { padding: var(--space-md); }
 
   .fav-main    { padding: 0 var(--space-md) var(--space-md); }
   .fav-grid    { grid-template-columns: 1fr; }

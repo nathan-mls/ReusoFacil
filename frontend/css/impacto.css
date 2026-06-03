@@ -14,11 +14,16 @@ body {
 .impacto-main {
   flex: 1;
   min-height: 0;
-  overflow: hidden;
-  padding: 24px var(--space-xl) var(--space-xl);
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 8px var(--space-xl) 8px;
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
+}
+
+.impacto-main::-webkit-scrollbar {
+  display: none;
 }
 
 .impacto-header {
@@ -26,7 +31,7 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 .impacto-header h1 {
@@ -38,12 +43,6 @@ body {
 }
 
 /* ---- KPI cards ---- */
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-bottom: 14px;
-}
 
 @keyframes pop {
   from { opacity: 0; transform: translateY(8px); }
@@ -58,7 +57,7 @@ body {
   background: var(--white);
   border-radius: var(--radius-lg);
   border: 1px solid var(--green-border);
-  padding: 18px;
+  padding: 12px 18px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -81,10 +80,10 @@ body {
   position: relative;
   background: var(--green-mid);
   border-radius: var(--radius-xl);
-  padding: 20px 28px;
+  padding: 14px 28px;
   color: var(--white);
   overflow: hidden;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .progresso-deco {
@@ -112,14 +111,14 @@ body {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .progresso-nums {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 6px;
 }
 
 .progresso-big {
@@ -162,21 +161,16 @@ body {
   font-size: var(--text-md);
   font-weight: 700;
   color: var(--dark);
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 /* ---- Conquistas ---- */
-.conquistas-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
 
 .conquista-card {
   background: var(--white);
   border-radius: var(--radius-md);
   border: 1px solid var(--green-border);
-  padding: 14px;
+  padding: 10px;
   text-align: center;
   box-shadow: var(--shadow-sm);
 }
@@ -280,7 +274,7 @@ body {
 
 /* ---- Progresso por categoria ---- */
 .cats-progress-section {
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .cats-progress-section h2 {
@@ -290,11 +284,6 @@ body {
   margin-bottom: 10px;
 }
 
-.cats-progress-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
 
 .cat-prog-item {
   background: var(--white);

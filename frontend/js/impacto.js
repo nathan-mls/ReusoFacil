@@ -27,9 +27,11 @@ function renderKpis(dados) {
     { n: String(dados.favoritos),     label: 'Favoritos salvos' },
   ];
   document.getElementById('kpiGrid').innerHTML = kpis.map((k, i) => `
-    <div class="kpi-card pop" style="animation-delay:${i * 50}ms">
-      <div class="kpi-num">${k.n}</div>
-      <div class="kpi-label">${k.label}</div>
+    <div class="col">
+      <div class="kpi-card pop" style="animation-delay:${i * 50}ms">
+        <div class="kpi-num">${k.n}</div>
+        <div class="kpi-label">${k.label}</div>
+      </div>
     </div>`).join('');
 }
 
@@ -48,11 +50,13 @@ function renderCatsProgress(categorias_ids) {
   document.getElementById('catsProgressGrid').innerHTML = CATS_PRINCIPAIS.map(cat => {
     const explorada = ids.includes(cat.id);
     return `
-      <div class="cat-prog-item${explorada ? ' explorada' : ''}">
-        <span class="cat-prog-emoji" aria-hidden="true">${cat.emoji}</span>
-        <div class="cat-prog-info">
-          <span class="cat-prog-nome">${cat.nome}</span>
-          <span class="cat-prog-status${explorada ? ' status-ok' : ''}">${explorada ? '✓ Explorada' : 'Explore!'}</span>
+      <div class="col">
+        <div class="cat-prog-item${explorada ? ' explorada' : ''}" title="${cat.nome} — ${explorada ? 'Categoria explorada' : 'Categoria ainda não explorada'}">
+          <span class="cat-prog-emoji" aria-hidden="true" title="${cat.nome}">${cat.emoji}</span>
+          <div class="cat-prog-info">
+            <span class="cat-prog-nome">${cat.nome}</span>
+            <span class="cat-prog-status${explorada ? ' status-ok' : ''}">${explorada ? '✓ Explorada' : 'Explore!'}</span>
+          </div>
         </div>
       </div>`;
   }).join('');
@@ -68,10 +72,12 @@ function renderAchievements(dicasLidas = 0, favoritos = 0, catsExploradas = 0) {
     { letter: 'V', name: 'Mestre verde',   desc: 'Leu 20 dicas',                unlocked: dicasLidas >= 20 },
   ];
   document.getElementById('conquistas').innerHTML = conquistas.map(a => `
-    <div class="conquista-card${a.unlocked ? '' : ' locked'}">
-      <div class="conquista-icon${a.unlocked ? ' unlocked' : ''}" aria-hidden="true">${a.letter}</div>
-      <div class="conquista-name">${a.unlocked ? a.name : 'Bloqueada'}</div>
-      <div class="conquista-desc">${a.desc}</div>
+    <div class="col">
+      <div class="conquista-card${a.unlocked ? '' : ' locked'}">
+        <div class="conquista-icon${a.unlocked ? ' unlocked' : ''}" aria-hidden="true">${a.letter}</div>
+        <div class="conquista-name">${a.unlocked ? a.name : 'Bloqueada'}</div>
+        <div class="conquista-desc">${a.desc}</div>
+      </div>
     </div>`).join('');
 }
 
