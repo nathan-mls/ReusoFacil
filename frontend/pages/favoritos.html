@@ -36,7 +36,7 @@
           <li><a href="../index.html" title="Home">Home</a></li>
           <li><a href="categorias.html" title="Categorias">Categorias</a></li>
           <li><a href="mapa.html" title="Mapa de Coleta">Mapa de Coleta</a></li>
-          <li><a href="favoritos.html" class="active" title="Favoritos">Favoritos</a></li>
+          <li><a href="favoritos.html" class="active" title="Favoritos" aria-current="page">Favoritos</a></li>
           <li><a href="educacao.html" title="Educação">Educação</a></li>
           <li><a href="impacto.html" title="Meu Impacto">Meu Impacto</a></li>
         </ul>
@@ -46,7 +46,7 @@
         <a href="login.html" class="btn-entrar" title="Entrar na sua conta">Entrar</a>
       </div>
 
-      <button class="navbar-hamburger d-flex d-lg-none" id="btnHamburger" aria-label="Abrir menu" title="Abrir menu de navegação">
+      <button class="navbar-hamburger d-flex d-lg-none" id="btnHamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu" title="Abrir menu de navegação">
         <span></span>
         <span></span>
         <span></span>
@@ -74,7 +74,7 @@
         <span class="fav-banner-icon" aria-hidden="true">🔒</span>
         <span class="fav-banner-txt">Faça login para sincronizar seus favoritos com sua conta e acessá-los de qualquer
           dispositivo.</span>
-        <a href="login.html" class="fav-banner-btn">Entrar</a>
+        <a href="login.html" class="fav-banner-btn" title="Fazer login para sincronizar favoritos">Entrar</a>
       </div>
     </div>
 
@@ -110,9 +110,9 @@
           <span>ReusoFácil</span>
         </div>
         <div class="footer-links">
-          <a href="#">Privacidade</a>
-          <a href="#">Termos</a>
-          <a href="#">Contato</a>
+          <a href="#" title="Ver política de privacidade">Privacidade</a>
+          <a href="#" title="Ver termos de uso">Termos</a>
+          <a href="#" title="Entrar em contato">Contato</a>
         </div>
         <p class="footer-copy">© 2026 ReusoFácil. Todos os direitos reservados.</p>
       </div>
@@ -124,6 +124,7 @@
   <script src="../js/api.js"></script>
   <script src="../js/navbar.js"></script>
   <script src="../js/favoritos.js"></script>
+  <script src="../js/tooltip.js"></script>
 
 </body>
 

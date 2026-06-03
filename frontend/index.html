@@ -39,7 +39,7 @@
 
         <div class="navbar-links-pill d-none d-lg-flex">
           <ul class="navbar-links">
-            <li><a href="index.html" class="active" title="Home">Home</a></li>
+            <li><a href="index.html" class="active" title="Home" aria-current="page">Home</a></li>
             <li><a href="pages/categorias.html" title="Categorias">Categorias</a></li>
             <li><a href="pages/mapa.html" title="Mapa de Coleta">Mapa de Coleta</a></li>
             <li><a href="pages/favoritos.html" title="Favoritos">Favoritos</a></li>
@@ -52,7 +52,7 @@
           <a href="pages/login.html" class="btn-entrar" title="Entrar na sua conta">Entrar</a>
         </div>
 
-        <button class="navbar-hamburger d-flex d-lg-none" id="btnHamburger" aria-label="Abrir menu" title="Abrir menu de navegação">
+        <button class="navbar-hamburger d-flex d-lg-none" id="btnHamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu" title="Abrir menu de navegação">
           <span></span>
           <span></span>
           <span></span>
@@ -87,8 +87,8 @@
             ensina.
           </p>
           <div class="hero-actions">
-            <a href="pages/educacao.html" class="btn-mint">Explorar dicas <span aria-hidden="true">→</span></a>
-            <a href="pages/mapa.html" class="btn-ghost-white">Encontrar coleta</a>
+            <a href="pages/educacao.html" class="btn-mint" title="Explorar dicas de educação e sustentabilidade">Explorar dicas <span aria-hidden="true">→</span></a>
+            <a href="pages/mapa.html" class="btn-ghost-white" title="Encontrar pontos de coleta próximos">Encontrar coleta</a>
           </div>
         </div>
 
@@ -116,7 +116,7 @@
     <div class="home-container">
       <div class="categorias-header">
         <h2>Explorar categorias</h2>
-        <a href="pages/categorias.html" class="ver-todas">Ver todas <span aria-hidden="true">→</span></a>
+        <a href="pages/categorias.html" class="ver-todas" title="Ver todas as categorias">Ver todas <span aria-hidden="true">→</span></a>
       </div>
 
       <div class="categorias-grid row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3">
@@ -204,9 +204,9 @@
           <span>ReusoFácil</span>
         </div>
         <div class="footer-links">
-          <a href="#">Privacidade</a>
-          <a href="#">Termos</a>
-          <a href="#">Contato</a>
+          <a href="#" title="Ver política de privacidade">Privacidade</a>
+          <a href="#" title="Ver termos de uso">Termos</a>
+          <a href="#" title="Entrar em contato">Contato</a>
         </div>
         <p class="footer-copy">© 2026 ReusoFácil. Todos os direitos reservados.</p>
       </div>
@@ -217,6 +217,7 @@
   <script src="js/auth.js"></script>
   <script src="js/navbar.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/tooltip.js"></script>
 </body>
 
 </html>

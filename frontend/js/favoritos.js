@@ -73,7 +73,8 @@ function renderFiltros() {
   bar.innerHTML = ['Todos', ...cats].map(cat => {
     const count = cat === 'Todos' ? favorites.length : favorites.filter(f => f.cat === cat).length;
     const active = currentFilter === cat ? ' active' : '';
-    return `<button class="filter-btn${active}" data-filter="${cat}">${cat} (${count})</button>`;
+    const label = cat === 'Todos' ? 'Ver todos os favoritos' : `Filtrar favoritos de ${cat}`;
+    return `<button class="filter-btn${active}" data-filter="${cat}" title="${label}">${cat} (${count})</button>`;
   }).join('');
 }
 
@@ -113,7 +114,7 @@ function renderGrid() {
         <div class="fav-empty-sub">${semFiltro
           ? 'Explore as dicas de educação e categorias e salve as que achar úteis.'
           : 'Tente outro filtro ou explore novas dicas.'}</div>
-        ${semFiltro ? '' : `<button class="fav-empty-btn" id="btnVerTodos" style="border:none;cursor:pointer">Ver todos</button>`}
+        ${semFiltro ? '' : `<button class="fav-empty-btn" id="btnVerTodos" style="border:none;cursor:pointer" title="Ver todos os favoritos">Ver todos</button>`}
       </div>`;
     grid.querySelector('#btnVerTodos')?.addEventListener('click', () => {
       currentFilter = 'Todos';
@@ -136,7 +137,7 @@ function renderGrid() {
         </div>
         <div class="fav-card-footer">
           <span class="fav-when">${escHtml(it.when)}</span>
-          <button class="btn-remover" data-id="${it.id}">♥ Remover</button>
+          <button class="btn-remover" data-id="${it.id}" title="Remover dos favoritos">♥ Remover</button>
         </div>
       </div>`;
   }).join('');

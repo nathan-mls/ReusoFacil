@@ -34,7 +34,7 @@
       <div class="navbar-links-pill d-none d-lg-flex">
         <ul class="navbar-links">
           <li><a href="../index.html" title="Home">Home</a></li>
-          <li><a href="categorias.html" class="active" title="Categorias">Categorias</a></li>
+          <li><a href="categorias.html" class="active" title="Categorias" aria-current="page">Categorias</a></li>
           <li><a href="mapa.html" title="Mapa de Coleta">Mapa de Coleta</a></li>
           <li><a href="favoritos.html" title="Favoritos">Favoritos</a></li>
           <li><a href="educacao.html" title="Educação">Educação</a></li>
@@ -46,7 +46,7 @@
         <a href="login.html" class="btn-entrar" title="Entrar na sua conta">Entrar</a>
       </div>
 
-      <button class="navbar-hamburger d-flex d-lg-none" id="btnHamburger" aria-label="Abrir menu" title="Abrir menu de navegação">
+      <button class="navbar-hamburger d-flex d-lg-none" id="btnHamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu" title="Abrir menu de navegação">
         <span></span>
         <span></span>
         <span></span>
@@ -70,7 +70,7 @@
   <main>
 
     <div class="cat-breadcrumb">
-      <a href="../index.html" class="btn-voltar-cat">← Voltar para home</a>
+      <a href="../index.html" class="btn-voltar-cat" title="Voltar para a página inicial">← Voltar para home</a>
     </div>
 
     <div class="cat-subnav" role="group" aria-label="Filtrar por categoria">
@@ -101,7 +101,7 @@
         <h2>Dicas práticas</h2>
         <span class="cat-saved-count" id="catSavedCount">0 salvas</span>
       </div>
-      <p class="msg-salvar" id="msgSalvar"></p>
+      <p class="msg-salvar" id="msgSalvar" aria-live="polite"></p>
       <p class="tips-hint hidden" id="tipsHint">Clique em uma dica para marcar como lida e ganhar +20 pontos</p>
       <div class="cat-tips-grid" id="catTipsGrid"></div>
     </section>
@@ -118,9 +118,9 @@
           <span>ReusoFácil</span>
         </div>
         <div class="footer-links">
-          <a href="#">Privacidade</a>
-          <a href="#">Termos</a>
-          <a href="#">Contato</a>
+          <a href="#" title="Ver política de privacidade">Privacidade</a>
+          <a href="#" title="Ver termos de uso">Termos</a>
+          <a href="#" title="Entrar em contato">Contato</a>
         </div>
         <p class="footer-copy">© 2026 ReusoFácil. Todos os direitos reservados.</p>
       </div>
@@ -132,6 +132,7 @@
   <script src="../js/api.js"></script>
   <script src="../js/navbar.js"></script>
   <script src="../js/categorias.js"></script>
+  <script src="../js/tooltip.js"></script>
 
 </body>
 

@@ -35,7 +35,7 @@
         <ul class="navbar-links">
           <li><a href="../index.html" title="Home">Home</a></li>
           <li><a href="categorias.html" title="Categorias">Categorias</a></li>
-          <li><a href="mapa.html" class="active" title="Mapa de Coleta">Mapa de Coleta</a></li>
+          <li><a href="mapa.html" class="active" title="Mapa de Coleta" aria-current="page">Mapa de Coleta</a></li>
           <li><a href="favoritos.html" title="Favoritos">Favoritos</a></li>
           <li><a href="educacao.html" title="Educação">Educação</a></li>
           <li><a href="impacto.html" title="Meu Impacto">Meu Impacto</a></li>
@@ -46,7 +46,7 @@
         <a href="login.html" class="btn-entrar" title="Entrar na sua conta">Entrar</a>
       </div>
 
-      <button type="button" class="navbar-hamburger d-flex d-lg-none" id="btnHamburger" aria-label="Abrir menu" title="Abrir menu de navegação">
+      <button type="button" class="navbar-hamburger d-flex d-lg-none" id="btnHamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu" title="Abrir menu de navegação">
         <span></span>
         <span></span>
         <span></span>
@@ -81,12 +81,12 @@
           autocomplete="off" aria-label="Buscar bairro ou endereço" />
       </div>
       <div class="mapa-filters" role="group" aria-label="Filtrar por tipo de material">
-        <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
-        <button type="button" class="filter-btn" data-filter="plástico">Plástico</button>
-        <button type="button" class="filter-btn" data-filter="vidro">Vidro</button>
-        <button type="button" class="filter-btn" data-filter="eletrôn">Eletrônicos</button>
-        <button type="button" class="filter-btn" data-filter="orgân">Orgânicos</button>
-        <button type="button" class="filter-btn" data-filter="têxtil">Têxtil</button>
+        <button type="button" class="filter-btn active" data-filter="todos" title="Mostrar todos os pontos de coleta">Todos</button>
+        <button type="button" class="filter-btn" data-filter="plástico" title="Filtrar pontos de coleta de plástico">Plástico</button>
+        <button type="button" class="filter-btn" data-filter="vidro" title="Filtrar pontos de coleta de vidro">Vidro</button>
+        <button type="button" class="filter-btn" data-filter="eletrôn" title="Filtrar pontos de descarte eletrônico">Eletrônicos</button>
+        <button type="button" class="filter-btn" data-filter="orgân" title="Filtrar pontos de coleta orgânica">Orgânicos</button>
+        <button type="button" class="filter-btn" data-filter="têxtil" title="Filtrar pontos de coleta têxtil">Têxtil</button>
       </div>
     </div>
 
@@ -135,9 +135,9 @@
           <span>ReusoFácil</span>
         </div>
         <div class="footer-links">
-          <a href="#">Privacidade</a>
-          <a href="#">Termos</a>
-          <a href="#">Contato</a>
+          <a href="#" title="Ver política de privacidade">Privacidade</a>
+          <a href="#" title="Ver termos de uso">Termos</a>
+          <a href="#" title="Entrar em contato">Contato</a>
         </div>
         <p class="footer-copy">© 2026 ReusoFácil. Todos os direitos reservados.</p>
       </div>
@@ -149,6 +149,7 @@
   <script src="../js/api.js"></script>
   <script src="../js/navbar.js"></script>
   <script src="../js/mapa.js"></script>
+  <script src="../js/tooltip.js"></script>
   <script async defer
     src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAhCxj5xZl3JDiBW1yoRkWlnzuR0WfAEc8&libraries=places&callback=initMapa">
   </script>

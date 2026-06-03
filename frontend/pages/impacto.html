@@ -38,7 +38,7 @@
           <li><a href="mapa.html" title="Mapa de Coleta">Mapa de Coleta</a></li>
           <li><a href="favoritos.html" title="Favoritos">Favoritos</a></li>
           <li><a href="educacao.html" title="Educação">Educação</a></li>
-          <li><a href="impacto.html" class="active" title="Meu Impacto">Meu Impacto</a></li>
+          <li><a href="impacto.html" class="active" title="Meu Impacto" aria-current="page">Meu Impacto</a></li>
         </ul>
       </div>
 
@@ -46,7 +46,7 @@
         <a href="login.html" class="btn-entrar" title="Entrar na sua conta">Entrar</a>
       </div>
 
-      <button class="navbar-hamburger d-flex d-lg-none" id="btnHamburger" aria-label="Abrir menu" title="Abrir menu de navegação">
+      <button class="navbar-hamburger d-flex d-lg-none" id="btnHamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu" title="Abrir menu de navegação">
         <span></span>
         <span></span>
         <span></span>
@@ -75,8 +75,8 @@
         <h2 class="gate-title">Acompanhe seu impacto</h2>
         <p class="gate-sub">Faça login para ver seus pontos acumulados, dicas lidas, categorias exploradas e conquistas desbloqueadas.</p>
         <div class="gate-actions">
-          <a href="login.html" class="gate-btn-primary">Entrar na conta</a>
-          <a href="cadastro.html" class="gate-btn-secondary">Criar conta grátis</a>
+          <a href="login.html" class="gate-btn-primary" title="Entrar na minha conta">Entrar na conta</a>
+          <a href="cadastro.html" class="gate-btn-secondary" title="Criar conta gratuitamente">Criar conta grátis</a>
         </div>
       </div>
     </div>
@@ -138,9 +138,9 @@
           <span>ReusoFácil</span>
         </div>
         <div class="footer-links">
-          <a href="#">Privacidade</a>
-          <a href="#">Termos</a>
-          <a href="#">Contato</a>
+          <a href="#" title="Ver política de privacidade">Privacidade</a>
+          <a href="#" title="Ver termos de uso">Termos</a>
+          <a href="#" title="Entrar em contato">Contato</a>
         </div>
         <p class="footer-copy">© 2026 ReusoFácil. Todos os direitos reservados.</p>
       </div>
@@ -152,6 +152,7 @@
   <script src="../js/api.js"></script>
   <script src="../js/navbar.js"></script>
   <script src="../js/impacto.js"></script>
+  <script src="../js/tooltip.js"></script>
 
 </body>
 

@@ -37,7 +37,7 @@
           <li><a href="categorias.html" title="Categorias">Categorias</a></li>
           <li><a href="mapa.html" title="Mapa de Coleta">Mapa de Coleta</a></li>
           <li><a href="favoritos.html" title="Favoritos">Favoritos</a></li>
-          <li><a href="educacao.html" class="active" title="Educação">Educação</a></li>
+          <li><a href="educacao.html" class="active" title="Educação" aria-current="page">Educação</a></li>
           <li><a href="impacto.html" title="Meu Impacto">Meu Impacto</a></li>
         </ul>
       </div>
@@ -46,7 +46,7 @@
         <a href="login.html" class="btn-entrar" title="Entrar na sua conta">Entrar</a>
       </div>
 
-      <button class="navbar-hamburger d-flex d-lg-none" id="btnHamburger" aria-label="Abrir menu" title="Abrir menu de navegação">
+      <button class="navbar-hamburger d-flex d-lg-none" id="btnHamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu" title="Abrir menu de navegação">
         <span></span>
         <span></span>
         <span></span>
@@ -74,15 +74,15 @@
       <p class="subtitle">Conteúdo sobre reciclagem e sustentabilidade</p>
 
       <div class="filter-bar">
-        <button class="filter-btn active" data-filter="Todos">Todos</button>
-        <button class="filter-btn" data-filter="Reciclagem">Reciclagem</button>
-        <button class="filter-btn" data-filter="Consumo">Consumo</button>
-        <button class="filter-btn" data-filter="Cidades">Cidades</button>
+        <button class="filter-btn active" data-filter="Todos" title="Ver todos os artigos">Todos</button>
+        <button class="filter-btn" data-filter="Reciclagem" title="Filtrar artigos sobre reciclagem">Reciclagem</button>
+        <button class="filter-btn" data-filter="Consumo" title="Filtrar artigos sobre consumo consciente">Consumo</button>
+        <button class="filter-btn" data-filter="Cidades" title="Filtrar artigos sobre cidades sustentáveis">Cidades</button>
       </div>
 
       <div class="secao-principal row g-3">
         <div class="col-12 col-lg-5">
-          <button class="card-destaque" id="cardDestaque">
+          <button class="card-destaque" id="cardDestaque" title="Ler artigo em destaque">
             <span class="badge-destaque">Em Destaque</span>
             <h2>Por que reciclar importa para sua cidade?</h2>
             <p class="meta">5 min de leitura</p>
@@ -102,7 +102,7 @@
 
     <div class="reader-view" id="readerView">
       <div class="reader-inner">
-        <button class="btn-voltar" id="btnVoltar">← Voltar para artigos</button>
+        <button class="btn-voltar" id="btnVoltar" title="Voltar para a lista de artigos">← Voltar para artigos</button>
         <div class="reader-cat-meta" id="readerCat"></div>
         <h1 class="reader-title" id="readerTitle"></h1>
         <div class="reader-img-placeholder" role="img" aria-labelledby="readerEmoji readerImgLabel">
@@ -111,10 +111,10 @@
         </div>
         <p class="reader-body" id="readerBody"></p>
         <div class="reader-actions">
-          <button class="btn-salvar" id="btnSalvar">★ Salvar artigo</button>
-          <button class="btn-compartilhar">Compartilhar</button>
+          <button class="btn-salvar" id="btnSalvar" title="Salvar artigo nos favoritos">★ Salvar artigo</button>
+          <button class="btn-compartilhar" title="Compartilhar link do artigo">Compartilhar</button>
         </div>
-        <p class="reader-msg-login" id="msgLogin"></p>
+        <p class="reader-msg-login" id="msgLogin" aria-live="polite"></p>
       </div>
     </div>
 
@@ -130,9 +130,9 @@
           <span>ReusoFácil</span>
         </div>
         <div class="footer-links">
-          <a href="#">Privacidade</a>
-          <a href="#">Termos</a>
-          <a href="#">Contato</a>
+          <a href="#" title="Ver política de privacidade">Privacidade</a>
+          <a href="#" title="Ver termos de uso">Termos</a>
+          <a href="#" title="Entrar em contato">Contato</a>
         </div>
         <p class="footer-copy">© 2026 ReusoFácil. Todos os direitos reservados.</p>
       </div>
@@ -144,6 +144,7 @@
   <script src="../js/api.js"></script>
   <script src="../js/navbar.js"></script>
   <script src="../js/educacao.js"></script>
+  <script src="../js/tooltip.js"></script>
 
 </body>
 

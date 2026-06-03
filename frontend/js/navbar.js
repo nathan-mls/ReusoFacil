@@ -35,7 +35,7 @@ function renderMobileUser(usuario) {
         <div class="user-avatar">${getInitials(usuario.nome)}</div>
         <span class="mobile-user-name">${getFirstName(usuario.nome)}</span>
       </div>
-      <button class="mobile-logout" id="btnMobileLogout">
+      <button class="mobile-logout" id="btnMobileLogout" title="Sair da conta">
         ${LOGOUT_ICON} Sair
       </button>
     </div>
@@ -66,6 +66,7 @@ function setupHamburger() {
         const isOpen = menu.classList.toggle('open');
         btn.classList.toggle('open', isOpen);
         btn.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+        btn.setAttribute('aria-expanded', String(isOpen));
     });
 
     menu.querySelectorAll('a').forEach(link => {

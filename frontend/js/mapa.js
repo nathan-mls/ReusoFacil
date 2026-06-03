@@ -126,8 +126,8 @@
       </div>
       <p class="mapa-detail-mats">${p.mats}</p>
       <div class="mapa-detail-actions">
-        <button type="button" class="btn-como-chegar">Como chegar</button>
-        <button type="button" class="btn-salvar-ponto">Salvar</button>
+        <button type="button" class="btn-como-chegar" title="Abrir rota no Google Maps">Como chegar</button>
+        <button type="button" class="btn-salvar-ponto" title="Salvar ponto de coleta nos favoritos">Salvar</button>
       </div>
     `;
 
@@ -151,6 +151,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'mapa-point-item';
+        btn.title = `Ver detalhes de ${p.name}`;
         btn.innerHTML = `
           <div class="mapa-point-icon">${p.emoji}</div>
           <div class="mapa-point-info">
