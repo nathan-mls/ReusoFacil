@@ -1,0 +1,392 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.navbar {
+  background: var(--green-dark);
+}
+
+.home-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 100px;
+}
+
+/* ── Layout principal ── */
+
+.mapa-main {
+  flex: 1;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 40px 60px;
+}
+
+.mapa-page-header {
+  margin-bottom: 20px;
+}
+
+.mapa-page-header h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--dark);
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+
+.mapa-subtitle {
+  font-size: var(--text-sm);
+  color: var(--gray-500);
+  margin: 0;
+}
+
+/* ── Barra de busca e filtros ── */
+
+.mapa-search-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.mapa-search-input-wrapper {
+  position: relative;
+  width: 360px;
+  flex-shrink: 0;
+}
+
+.mapa-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-400);
+  font-size: 18px;
+  pointer-events: none;
+}
+
+.mapa-input {
+  width: 100%;
+  padding: 10px 14px 10px 42px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  background: var(--white);
+  color: var(--dark);
+  outline: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition);
+}
+
+.mapa-input:focus {
+  border-color: var(--green-mid);
+}
+
+.mapa-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 6px 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--gray-300);
+  background: var(--white);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  color: var(--gray-600);
+  font-family: inherit;
+  transition: var(--transition);
+}
+
+.filter-btn.active {
+  background: var(--green-mid);
+  color: var(--white);
+  border-color: var(--green-mid);
+}
+
+.filter-btn:hover:not(.active) {
+  border-color: var(--gray-500);
+}
+
+/* ── Mapa + sidebar ── */
+
+.mapa-wrapper {
+}
+
+.mapa-container {
+  position: relative;
+  height: 480px;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+  background: linear-gradient(135deg, rgb(212, 232, 208), rgb(232, 240, 232));
+}
+
+#mapaGoogle {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.mapa-legend {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1;
+  display: flex;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  font-size: 12px;
+  color: var(--gray-600);
+}
+
+.mapa-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mapa-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mapa-legend-dot.green { background: var(--green-dark); }
+.mapa-legend-dot.blue  { background: #3b82f6; }
+
+/* ── Sidebar ── */
+
+.mapa-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 480px;
+}
+
+.mapa-sidebar-title {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--dark);
+  margin: 0;
+}
+
+/* ── Card de detalhe ── */
+
+.mapa-detail-card {
+  background: var(--white);
+  border: 2px solid var(--green-dark);
+  border-radius: var(--radius-xl);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.mapa-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.mapa-detail-name {
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--dark);
+  margin: 0 0 3px;
+}
+
+.mapa-detail-addr {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin: 0;
+}
+
+.mapa-status-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mapa-status-badge.open {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.mapa-status-badge.soon {
+  background: var(--amber-bg);
+  color: var(--amber-text);
+}
+
+.mapa-detail-mats {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  margin: 4px 0 0;
+}
+
+.mapa-detail-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.btn-como-chegar,
+.btn-salvar-ponto {
+  flex: 1;
+  padding: 10px 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background var(--transition);
+}
+
+.btn-como-chegar {
+  background: var(--green-mid);
+  color: var(--white);
+}
+
+.btn-como-chegar:hover {
+  background: var(--green-dark);
+}
+
+.btn-salvar-ponto {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.btn-salvar-ponto:hover {
+  background: var(--green-sub);
+}
+
+/* ── Lista de pontos ── */
+
+.mapa-point-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.mapa-point-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-family: var(--font-sans);
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.mapa-point-item:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: var(--green-border);
+}
+
+.mapa-point-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--green-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.mapa-point-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mapa-point-name {
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 0 2px;
+}
+
+.mapa-point-mats {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin: 0;
+}
+
+.mapa-point-dist {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green-mid);
+  flex-shrink: 0;
+}
+
+/* ── Estado vazio / carregando ── */
+
+.mapa-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 32px 20px;
+  text-align: center;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-200);
+}
+
+.mapa-empty-icon {
+  font-size: 32px;
+  line-height: 1;
+  margin-bottom: 4px;
+  opacity: 0.4;
+}
+
+.mapa-empty-title {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--dark);
+  margin: 0;
+}
+
+.mapa-empty-sub {
+  font-size: var(--text-sm);
+  color: var(--gray-500);
+  margin: 0;
+}
+
+.mapa-loading {
+  font-size: var(--text-sm);
+  color: var(--gray-500);
+  padding: 16px 0;
+  text-align: center;
+}
+

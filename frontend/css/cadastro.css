@@ -1,0 +1,327 @@
+body {
+  background: var(--bg);
+}
+
+.cadastro-wrapper {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.cadastro-form-side {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  background: var(--bg);
+}
+
+.cadastro-form-box {
+  width: 100%;
+  max-width: 360px;
+}
+
+.cadastro-voltar {
+  display: inline-block;
+  font-size: var(--text-sm);
+  color: var(--gray-500);
+  text-decoration: none;
+  margin-bottom: 20px;
+  transition: color var(--transition);
+}
+
+.cadastro-voltar:hover {
+  color: var(--green-dark);
+}
+
+.cadastro-form-box h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.cadastro-subtitle {
+  font-size: 14px;
+  color: var(--gray-500);
+  margin-bottom: var(--space-lg);
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.input-float {
+  position: relative;
+}
+
+.input-float label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #747474;
+  pointer-events: none;
+  transition: var(--transition);
+}
+
+.input-float input:focus+label,
+.input-float input:not(:placeholder-shown)+label,
+.input-float input:-webkit-autofill+label {
+  top: 7px;
+  transform: translateY(0);
+  font-size: var(--text-xs);
+  color: var(--green-dark);
+}
+
+.input-float.has-toggle .input {
+  padding-right: 44px;
+}
+
+.toggle-senha {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--gray-400);
+  display: flex;
+  align-items: center;
+  padding: var(--space-xs);
+  transition: color var(--transition);
+}
+
+.toggle-senha:hover {
+  color: var(--dark);
+}
+
+.input {
+  width: 100%;
+  padding: 22px 16px 8px;
+  background: var(--gray-200);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  color: var(--dark);
+  transition: border-color var(--transition);
+}
+
+.input:hover {
+  border-color: var(--gray-400);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--green-dark);
+}
+
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--gray-200) inset;
+  -webkit-text-fill-color: var(--dark);
+  border-color: var(--gray-300);
+}
+
+.input--error {
+  border-color: var(--red-text) !important;
+  background: var(--red-bg) !important;
+}
+
+.field-error {
+  display: none;
+  font-size: 12px;
+  color: var(--red-text);
+  margin-top: 5px;
+  padding-left: var(--space-xs);
+}
+
+.field-error.visible {
+  display: block;
+}
+
+.cadastro-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: var(--text-md);
+  font-weight: 600;
+  background: var(--green-dark);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: background var(--transition);
+  margin-top: 6px;
+  margin-bottom: var(--space-md);
+}
+
+.cadastro-btn:hover {
+  background: var(--green-mid);
+}
+
+.cadastro-divider {
+  text-align: center;
+  position: relative;
+  margin: var(--space-md) 0;
+  color: var(--gray-400);
+  font-size: var(--text-sm);
+}
+
+.cadastro-divider::before,
+.cadastro-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 44%;
+  height: 1px;
+  background: var(--gray-200);
+}
+
+.cadastro-divider::before {
+  left: 0;
+}
+
+.cadastro-divider::after {
+  right: 0;
+}
+
+.cadastro-login {
+  text-align: center;
+  font-size: 14px;
+  color: var(--gray-500);
+  margin-bottom: var(--space-md);
+}
+
+.cadastro-login a {
+  color: var(--green-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cadastro-login a:hover {
+  text-decoration: underline;
+}
+
+.cadastro-terms {
+  text-align: center;
+  font-size: 12px;
+  color: var(--gray-500);
+  line-height: 1.6;
+}
+
+.cadastro-terms a {
+  color: var(--green-dark);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cadastro-terms a:hover {
+  text-decoration: underline;
+}
+
+/* Painel decorativo */
+.cadastro-deco-side {
+  width: 50%;
+  background: var(--green-dark);
+  border-radius: clamp(60px, 12vw, 200px) 0 0 clamp(60px, 12vw, 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cadastro-deco-side::before {
+  content: '';
+  position: absolute;
+  width: clamp(160px, 28vw, 320px);
+  height: clamp(160px, 28vw, 320px);
+  border-radius: 50%;
+  background: rgba(56, 142, 60, 0.25);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  top: clamp(-80px, -10vw, -120px);
+  right: clamp(-60px, -8vw, -100px);
+}
+
+.cadastro-deco-side::after {
+  content: '';
+  position: absolute;
+  width: clamp(130px, 22vw, 260px);
+  height: clamp(130px, 22vw, 260px);
+  border-radius: 50%;
+  background: rgba(15, 60, 20, 0.6);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  bottom: clamp(40px, 8vw, 100px);
+  left: clamp(-70px, -8vw, -100px);
+}
+
+.cadastro-circle {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  width: clamp(100px, 15vw, 180px);
+  height: clamp(100px, 15vw, 180px);
+  background: rgba(46, 125, 50, 0.35);
+  bottom: clamp(-40px, -5vw, -70px);
+  right: clamp(-40px, -5vw, -60px);
+}
+
+.cadastro-deco-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 500px;
+}
+
+.cadastro-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.cadastro-logo-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--white);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cadastro-logo-icon img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+}
+
+.cadastro-logo span {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--white);
+  font-family: 'Suwannaphum', sans-serif;
+}
+
+.cadastro-deco-content h2 {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: var(--space-md);
+  line-height: 1.3;
+  text-shadow: 2px 4px 12px rgba(0, 0, 0, 0.3);
+  font-family: var(--font-sans);
+}
+
+.cadastro-deco-text {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+  font-family: var(--font-sans);
+}

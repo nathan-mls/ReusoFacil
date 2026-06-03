@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReusoFácil — Educação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Suwannaphum:wght@700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variaveis.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/educacao.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+
+      <a href="../index.html" class="navbar-logo">
+        <div class="navbar-logo-icon">
+          <img src="../assets/images/logo_reusofacil.png" width="22" height="22" alt="ReusoFácil" title="Logo do ReusoFácil">
+        </div>
+        <span>ReusoFácil</span>
+      </a>
+
+      <div class="navbar-links-pill d-none d-lg-flex">
+        <ul class="navbar-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="categorias.html">Categorias</a></li>
+          <li><a href="mapa.html">Mapa de Coleta</a></li>
+          <li><a href="favoritos.html">Favoritos</a></li>
+          <li><a href="educacao.html" class="active">Educação</a></li>
+          <li><a href="impacto.html">Meu Impacto</a></li>
+        </ul>
+      </div>
+
+      <div class="navbar-actions d-none d-lg-flex">
+        <a href="login.html" class="btn-entrar">Entrar</a>
+      </div>
+
+      <button class="navbar-hamburger d-flex d-lg-none" id="btnHamburger" aria-label="Abrir menu" title="Abrir menu de navegação">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+
+    <div class="navbar-mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="categorias.html">Categorias</a></li>
+        <li><a href="mapa.html">Mapa de Coleta</a></li>
+        <li><a href="favoritos.html">Favoritos</a></li>
+        <li><a href="educacao.html" class="active">Educação</a></li>
+        <li><a href="impacto.html">Meu Impacto</a></li>
+        <li><a href="login.html" class="mobile-entrar">Entrar</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <div id="listagem">
+      <h1>Aprenda mais</h1>
+      <p class="subtitle">Conteúdo sobre reciclagem e sustentabilidade</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="Todos">Todos</button>
+        <button class="filter-btn" data-filter="Reciclagem">Reciclagem</button>
+        <button class="filter-btn" data-filter="Consumo">Consumo</button>
+        <button class="filter-btn" data-filter="Cidades">Cidades</button>
+      </div>
+
+      <div class="secao-principal row g-3">
+        <div class="col-12 col-lg-5">
+          <button class="card-destaque" id="cardDestaque">
+            <span class="badge-destaque">Em Destaque</span>
+            <h2>Por que reciclar importa para sua cidade?</h2>
+            <p class="meta">5 min de leitura</p>
+            <span class="btn-ler">Ler artigo →</span>
+          </button>
+        </div>
+        <div class="col-12 col-lg">
+          <div class="lista-artigos" id="listaArtigos"></div>
+        </div>
+      </div>
+
+      <div class="mais-ler">
+        <h2>Mais para ler</h2>
+        <div class="cards-mais" id="cardsMais"></div>
+      </div>
+    </div>
+
+    <div class="reader-view" id="readerView">
+      <div class="reader-inner">
+        <button class="btn-voltar" id="btnVoltar">← Voltar para artigos</button>
+        <div class="reader-cat-meta" id="readerCat"></div>
+        <h1 class="reader-title" id="readerTitle"></h1>
+        <div class="reader-img-placeholder" role="img" aria-labelledby="readerEmoji readerImgLabel">
+          <span class="reader-img-emoji" id="readerEmoji" aria-hidden="true"></span>
+          <span id="readerImgLabel">Imagem ilustrativa do artigo</span>
+        </div>
+        <p class="reader-body" id="readerBody"></p>
+        <div class="reader-actions">
+          <button class="btn-salvar" id="btnSalvar">★ Salvar artigo</button>
+          <button class="btn-compartilhar">Compartilhar</button>
+        </div>
+        <p class="reader-msg-login" id="msgLogin"></p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="home-container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="navbar-logo-icon">
+            <img src="../assets/images/logo_reusofacil.png" width="22" height="22" alt="ReusoFácil" title="Logo do ReusoFácil">
+          </div>
+          <span>ReusoFácil</span>
+        </div>
+        <div class="footer-links">
+          <a href="#">Privacidade</a>
+          <a href="#">Termos</a>
+          <a href="#">Contato</a>
+        </div>
+        <p class="footer-copy">© 2026 ReusoFácil. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/educacao.js"></script>
+
+</body>
+
+</html>

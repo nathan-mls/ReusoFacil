@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReusoFácil — Mapa de Coleta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Suwannaphum:wght@700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variaveis.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/mapa.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+
+      <a href="../index.html" class="navbar-logo">
+        <div class="navbar-logo-icon">
+          <img src="../assets/images/logo_reusofacil.png" width="22" height="22" alt="ReusoFácil" title="Logo do ReusoFácil">
+        </div>
+        <span>ReusoFácil</span>
+      </a>
+
+      <div class="navbar-links-pill d-none d-lg-flex">
+        <ul class="navbar-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="categorias.html">Categorias</a></li>
+          <li><a href="mapa.html" class="active">Mapa de Coleta</a></li>
+          <li><a href="favoritos.html">Favoritos</a></li>
+          <li><a href="educacao.html">Educação</a></li>
+          <li><a href="impacto.html">Meu Impacto</a></li>
+        </ul>
+      </div>
+
+      <div class="navbar-actions d-none d-lg-flex">
+        <a href="login.html" class="btn-entrar">Entrar</a>
+      </div>
+
+      <button type="button" class="navbar-hamburger d-flex d-lg-none" id="btnHamburger" aria-label="Abrir menu" title="Abrir menu de navegação">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+
+    <div class="navbar-mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="categorias.html">Categorias</a></li>
+        <li><a href="mapa.html" class="active">Mapa de Coleta</a></li>
+        <li><a href="favoritos.html">Favoritos</a></li>
+        <li><a href="educacao.html">Educação</a></li>
+        <li><a href="impacto.html">Meu Impacto</a></li>
+        <li><a href="login.html" class="mobile-entrar">Entrar</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="mapa-main">
+
+    <header class="mapa-page-header">
+      <h1>Pontos de Coleta Seletiva</h1>
+      <p class="mapa-subtitle">Encontre o ponto mais próximo de você</p>
+    </header>
+
+    <div class="mapa-search-bar">
+      <div class="mapa-search-input-wrapper">
+        <span class="mapa-search-icon" aria-hidden="true">⌕</span>
+        <input type="text" id="mapaSearch" placeholder="Buscar bairro ou endereço..." class="mapa-input"
+          autocomplete="off" aria-label="Buscar bairro ou endereço" />
+      </div>
+      <div class="mapa-filters" role="group" aria-label="Filtrar por tipo de material">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+        <button type="button" class="filter-btn" data-filter="plástico">Plástico</button>
+        <button type="button" class="filter-btn" data-filter="vidro">Vidro</button>
+        <button type="button" class="filter-btn" data-filter="eletrôn">Eletrônicos</button>
+        <button type="button" class="filter-btn" data-filter="orgân">Orgânicos</button>
+        <button type="button" class="filter-btn" data-filter="têxtil">Têxtil</button>
+      </div>
+    </div>
+
+    <div class="mapa-wrapper row g-3 align-items-start">
+
+      <div class="col-12 col-lg">
+        <div class="mapa-container">
+          <div id="mapaGoogle"></div>
+          <div class="mapa-legend" aria-hidden="true">
+            <span class="mapa-legend-item">
+              <span class="mapa-legend-dot green"></span>
+              Ponto ativo
+            </span>
+            <span class="mapa-legend-item">
+              <span class="mapa-legend-dot blue"></span>
+              Você
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <div class="mapa-sidebar">
+          <h2 class="mapa-sidebar-title">Próximos a você</h2>
+          <div id="mapaDetailCard" class="mapa-detail-card"></div>
+          <div id="mapaPointList" class="mapa-point-list"></div>
+          <div id="mapaEmpty" class="mapa-empty" style="display:none" aria-live="polite">
+            <span class="mapa-empty-icon" aria-hidden="true">♻</span>
+            <p class="mapa-empty-title">Nenhum ponto encontrado</p>
+            <p class="mapa-empty-sub">Tente outro filtro ou amplie a busca</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="home-container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="navbar-logo-icon">
+            <img src="../assets/images/logo_reusofacil.png" width="22" height="22" alt="ReusoFácil" title="Logo do ReusoFácil">
+          </div>
+          <span>ReusoFácil</span>
+        </div>
+        <div class="footer-links">
+          <a href="#">Privacidade</a>
+          <a href="#">Termos</a>
+          <a href="#">Contato</a>
+        </div>
+        <p class="footer-copy">© 2026 ReusoFácil. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/mapa.js"></script>
+  <script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAhCxj5xZl3JDiBW1yoRkWlnzuR0WfAEc8&libraries=places&callback=initMapa">
+  </script>
+
+</body>
+
+</html>

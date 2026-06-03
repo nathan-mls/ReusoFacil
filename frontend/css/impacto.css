@@ -1,0 +1,439 @@
+body {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.navbar {
+  background: var(--green-dark);
+}
+
+/* ---- Main ---- */
+.impacto-main {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 24px var(--space-xl) var(--space-xl);
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.impacto-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.impacto-header h1 {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--dark);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+/* ---- KPI cards ---- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.pop {
+  animation: pop 0.25s ease both;
+}
+
+.kpi-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--green-border);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-num {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--green-mid);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.kpi-label {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  margin-top: 6px;
+}
+
+/* ---- Banner de progresso semanal ---- */
+.progresso-banner {
+  position: relative;
+  background: var(--green-mid);
+  border-radius: var(--radius-xl);
+  padding: 20px 28px;
+  color: var(--white);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progresso-deco {
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(46, 125, 50, 0.4);
+  pointer-events: none;
+}
+
+.progresso-content {
+  position: relative;
+}
+
+.progresso-pill {
+  display: inline-flex;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  background: var(--green-dark);
+  color: var(--green-accent);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.progresso-nums {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.progresso-big {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.progresso-sub {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.progresso-bar-track {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.progresso-bar-fill {
+  height: 100%;
+  background: var(--green-accent);
+  border-radius: var(--radius-full);
+}
+
+.progresso-pct {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green-accent);
+}
+
+/* ---- Seção inferior ---- */
+.impacto-bottom {
+}
+
+.impacto-bottom h2 {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+/* ---- Conquistas ---- */
+.conquistas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.conquista-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--green-border);
+  padding: 14px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.conquista-card.locked {
+  opacity: 0.4;
+}
+
+.conquista-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--gray-200);
+  color: var(--gray-500);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.conquista-icon.unlocked {
+  background: var(--green-light);
+  color: var(--green-mid);
+}
+
+.conquista-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.conquista-desc {
+  font-size: 11px;
+  color: var(--gray-500);
+  margin-top: 2px;
+}
+
+/* ---- Atividade recente ---- */
+.atividade-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--green-border);
+  box-shadow: var(--shadow-sm);
+  padding: 4px 0;
+}
+
+.atividade-item {
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.atividade-item.has-border {
+  border-bottom: 1px solid var(--green-light);
+}
+
+.atividade-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green-mid);
+  flex-shrink: 0;
+}
+
+.atividade-txt {
+  flex: 1;
+  font-size: var(--text-sm);
+  color: var(--dark);
+}
+
+.atividade-pts {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--green-mid);
+  white-space: nowrap;
+}
+
+/* ---- Nível badge ---- */
+.nivel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--green-border);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nivel-iniciante  { background: #F0FBF0; color: #4CAF50; border-color: #C8E6C9; }
+.nivel-reciclador { background: #E8F5E9; color: #388E3C; border-color: #A5D6A7; }
+.nivel-consciente { background: #E0F2E1; color: #2E7D32; border-color: #81C784; }
+.nivel-mestre     { background: #1B5E20; color: #F9FBE7; border-color: #2E7D32; }
+
+.nivel-emoji { font-size: 16px; }
+
+/* ---- Progresso por categoria ---- */
+.cats-progress-section {
+  margin-bottom: 20px;
+}
+
+.cats-progress-section h2 {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+.cats-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.cat-prog-item {
+  background: var(--white);
+  border: 1.5px solid var(--green-border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all var(--transition);
+}
+
+.cat-prog-item.explorada {
+  background: var(--green-light);
+  border-color: var(--green-mid);
+}
+
+.cat-prog-emoji { font-size: 22px; flex-shrink: 0; }
+
+.cat-prog-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.cat-prog-nome {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1;
+}
+
+.cat-prog-status {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gray-500);
+}
+
+.cat-prog-status.status-ok {
+  color: var(--green-mid);
+}
+
+/* ---- Atividade recente melhorada ---- */
+.atividade-dot.leitura  { background: var(--green-mid); }
+.atividade-dot.favorito { background: #E8921A; }
+
+.atividade-cat-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green-mid);
+  background: var(--green-light);
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius-full);
+  padding: 2px 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---- Gate (não logado) ---- */
+.impacto-gate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  flex: 1;
+}
+
+.impacto-gate.hidden { display: none; }
+
+#impactoContent.hidden { display: none; }
+
+.gate-card {
+  background: var(--white);
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius-xl);
+  padding: 48px 40px;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow-sm);
+}
+
+.gate-icon {
+  font-size: 52px;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.gate-title {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--dark);
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.gate-sub {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.gate-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gate-btn-primary {
+  display: block;
+  padding: 12px 24px;
+  background: var(--green-mid);
+  color: var(--white);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background var(--transition);
+}
+
+.gate-btn-primary:hover { background: var(--green-dark); }
+
+.gate-btn-secondary {
+  display: block;
+  padding: 10px 24px;
+  background: transparent;
+  color: var(--green-mid);
+  border: 1.5px solid var(--green-border);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition);
+}
+
+.gate-btn-secondary:hover {
+  background: var(--green-light);
+  border-color: var(--green-mid);
+}
+
