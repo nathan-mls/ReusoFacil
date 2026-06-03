@@ -3,25 +3,20 @@ function escHtml(s) {
 }
 
 const CAT_COLORS = {
-  'Roupas': { bg: '#FEF0E1', ink: '#854F0B', bar: '#E8921A' },
-  'Alimentos': { bg: '#E8F8EF', ink: '#1A6B2E', bar: '#2E7D32' },
+  'Roupas':      { bg: '#FEF0E1', ink: '#854F0B', bar: '#E8921A' },
+  'Alimentos':   { bg: '#E8F8EF', ink: '#1A6B2E', bar: '#2E7D32' },
   'Eletrônicos': { bg: '#EEEDFE', ink: '#534AB7', bar: '#7B6FE8' },
-  'Embalagens': { bg: '#FDEAEA', ink: '#A32D2D', bar: '#D94F4F' },
-  'Reciclagem': { bg: '#E8F8EF', ink: '#1A6B2E', bar: '#2E7D32' },
-  'Consumo': { bg: '#FAEEDA', ink: '#633806', bar: '#C07828' },
-  'Cidades': { bg: '#EAF3DE', ink: '#1A4D20', bar: '#4CAF50' },
+  'Embalagens':  { bg: '#FDEAEA', ink: '#A32D2D', bar: '#D94F4F' },
+  'Reciclagem':  { bg: '#E8F8EF', ink: '#1A6B2E', bar: '#2E7D32' },
+  'Consumo':     { bg: '#FAEEDA', ink: '#633806', bar: '#C07828' },
+  'Cidades':     { bg: '#EAF3DE', ink: '#1A4D20', bar: '#4CAF50' },
 };
 
-const STORAGE_KEY = 'reusofacil_favoritos';
-
 let favorites = [];
-let useApi = false;
 let currentFilter = 'Todos';
 
-/* ---- Helpers ---- */
 function formatarData(isoString) {
-  const diff = Date.now() - new Date(isoString).getTime();
-  const dias = Math.floor(diff / 86400000);
+  const dias = Math.floor((Date.now() - new Date(isoString).getTime()) / 86400000);
   if (dias === 0) return 'Salvo hoje';
   if (dias === 1) return 'Salvo ontem';
   return `Salvo há ${dias} dias`;
@@ -32,66 +27,49 @@ function setLoading(on) {
   document.getElementById('favGrid').style.display = on ? 'none' : '';
 }
 
-/* ---- Carrega favoritos ---- */
 async function carregarFavoritos() {
   setLoading(true);
-
-  if (estaLogado()) {
-    document.getElementById('bannerLogin').classList.add('hidden');
-    try {
-      const dados = await api.favoritos.listar();
-      favorites = dados.map(d => ({
-        id: d.id,
-        cat: d.categoria,
-        title: d.titulo,
-        body: d.descricao,
-        when: formatarData(d.salvo_em),
-      }));
-      useApi = true;
-      setLoading(false);
-      return;
-    } catch (err) {
-      console.error('[favoritos] erro ao carregar:', err.message);
-      setLoading(false);
-      document.getElementById('favGrid').innerHTML = `
-        <div class="fav-empty">
-          <div class="fav-empty-emoji" role="img" aria-label="Atenção">⚠️</div>
-          <div class="fav-empty-title">Não foi possível carregar</div>
-          <div class="fav-empty-sub">Verifique se o servidor está ativo e tente recarregar a página.</div>
-        </div>`;
+  try {
+    if (!estaLogado()) {
+      favorites = [];
       return;
     }
+    document.getElementById('bannerLogin').classList.add('hidden');
+    const dados = await api.favoritos.listar();
+    favorites = dados.map(d => ({
+      id: d.id,
+      cat: d.categoria,
+      title: d.titulo,
+      body: d.descricao,
+      when: formatarData(d.salvo_em),
+    }));
+  } catch (err) {
+    console.error('[favoritos] erro ao carregar:', err.message);
+    document.getElementById('favGrid').innerHTML = `
+      <div class="fav-empty">
+        <div class="fav-empty-emoji" role="img" aria-label="Atenção">⚠️</div>
+        <div class="fav-empty-title">Não foi possível carregar</div>
+        <div class="fav-empty-sub">Tente recarregar a página.</div>
+      </div>`;
+  } finally {
+    setLoading(false);
   }
-
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  // Mantém só itens com ID numérico real do banco (remove dados legados)
-  favorites = saved.filter(f => Number.isInteger(Number(f.id)) && f.id !== null);
-  if (favorites.length !== saved.length) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
-  }
-  useApi = false;
-  setLoading(false);
 }
 
 async function removerFavorito(id) {
-  if (useApi) {
-    try { await api.favoritos.remover(id); }
-    catch (err) {
-      console.error('[favoritos] erro ao remover:', err.message);
-      return;
-    }
-  } else {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites.filter(f => f.id !== id)));
+  try {
+    await api.favoritos.remover(id);
+  } catch (err) {
+    console.error('[favoritos] erro ao remover:', err.message);
+    return;
   }
   favorites = favorites.filter(f => f.id !== id);
   render();
 }
 
-/* ---- Filtros ---- */
 function renderFiltros() {
   const cats = [...new Set(favorites.map(f => f.cat))];
   const bar = document.getElementById('filterBar');
-
   bar.innerHTML = ['Todos', ...cats].map(cat => {
     const count = cat === 'Todos' ? favorites.length : favorites.filter(f => f.cat === cat).length;
     const active = currentFilter === cat ? ' active' : '';
@@ -111,18 +89,15 @@ function iniciarFiltros() {
   });
 }
 
-/* ---- Cabeçalho ---- */
 function renderHeader() {
   const total = favorites.length;
   const subtitle = total === 0
     ? 'Você ainda não salvou nenhuma dica'
     : `${total} ${total === 1 ? 'dica salva' : 'dicas salvas'} para consultar depois`;
-
   document.getElementById('favSubtitle').textContent = subtitle;
   document.getElementById('favCount').textContent = total > 0 ? `${total} salvas` : '';
 }
 
-/* ---- Grid ---- */
 function renderGrid() {
   const grid = document.getElementById('favGrid');
   const list = currentFilter === 'Todos'
@@ -136,13 +111,10 @@ function renderGrid() {
         <div class="fav-empty-emoji" role="img" aria-label="${semFiltro ? 'Marcador' : 'Pesquisa'}">${semFiltro ? '🔖' : '🔍'}</div>
         <div class="fav-empty-title">${semFiltro ? 'Nenhum favorito ainda' : `Nenhum favorito em "${currentFilter}"`}</div>
         <div class="fav-empty-sub">${semFiltro
-        ? 'Explore as dicas de educação e categorias e salve as que achar úteis.'
-        : 'Tente outro filtro ou explore novas dicas.'}</div>
-        ${semFiltro
-        ? ''
-        : `<button class="fav-empty-btn" id="btnVerTodos" style="border:none;cursor:pointer">Ver todos</button>`}
+          ? 'Explore as dicas de educação e categorias e salve as que achar úteis.'
+          : 'Tente outro filtro ou explore novas dicas.'}</div>
+        ${semFiltro ? '' : `<button class="fav-empty-btn" id="btnVerTodos" style="border:none;cursor:pointer">Ver todos</button>`}
       </div>`;
-
     grid.querySelector('#btnVerTodos')?.addEventListener('click', () => {
       currentFilter = 'Todos';
       document.querySelector('[data-filter="Todos"]')?.classList.add('active');
@@ -170,14 +142,12 @@ function renderGrid() {
   }).join('');
 }
 
-/* ---- Render completo ---- */
 function render() {
   renderHeader();
   renderFiltros();
   renderGrid();
 }
 
-/* ---- Init ---- */
 document.addEventListener('DOMContentLoaded', async () => {
   await carregarFavoritos();
   iniciarFiltros();

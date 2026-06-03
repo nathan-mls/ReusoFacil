@@ -6,15 +6,15 @@ const CATEGORIA_DATA = {
     label: 'Roupas',
     sub: 'Dicas para consumir moda de forma consciente',
     stats: [
-      { n: '92M', label: 'ton de roupa descartada por ano', tone: 'warm' },
-      { n: '2ª', label: 'indústria mais poluente do mundo', tone: 'red' },
-      { n: '≈10x', label: 'mais peças produzidas que em 2000', tone: 'indigo' },
+      { n: '92M',  label: 'ton de roupa descartada por ano',     tone: 'warm'   },
+      { n: '2ª',   label: 'indústria mais poluente do mundo',     tone: 'red'    },
+      { n: '≈10x', label: 'mais peças produzidas que em 2000',   tone: 'indigo' },
     ],
     tips: [
-      { n: '01', title: 'Compre menos, escolha bem.', body: 'Antes de comprar uma peça nova, pergunte: vou usar pelo menos 30 vezes? Se não, pense duas vezes.' },
-      { n: '02', title: 'Doe roupas em bom estado.', body: 'Brechós, ONGs e bazares de bairro recebem doações e dão nova vida às peças.' },
-      { n: '03', title: 'Transforme camisetas velhas.', body: 'Vire panos de limpeza, ecobags ou tapetes de retalho — DIY simples.' },
-      { n: '04', title: 'Mapeie pontos de coleta.', body: 'Procure ecopontos têxteis na sua cidade — temos uma lista atualizada no Mapa.' },
+      { n: '01', title: 'Compre menos, escolha bem.',    body: 'Antes de comprar uma peça nova, pergunte: vou usar pelo menos 30 vezes? Se não, pense duas vezes.' },
+      { n: '02', title: 'Doe roupas em bom estado.',     body: 'Brechós, ONGs e bazares de bairro recebem doações e dão nova vida às peças.' },
+      { n: '03', title: 'Transforme camisetas velhas.',  body: 'Vire panos de limpeza, ecobags ou tapetes de retalho — DIY simples.' },
+      { n: '04', title: 'Mapeie pontos de coleta.',      body: 'Procure ecopontos têxteis na sua cidade — temos uma lista atualizada no Mapa.' },
     ],
   },
   alimentos: {
@@ -22,15 +22,15 @@ const CATEGORIA_DATA = {
     label: 'Alimentos',
     sub: 'Reduza o desperdício na cozinha',
     stats: [
-      { n: '30%', label: 'da comida produzida vai para o lixo', tone: 'warm' },
-      { n: '1/3', label: 'do desperdício acontece em casa', tone: 'red' },
-      { n: '8%', label: 'das emissões globais vêm desse desperdício', tone: 'indigo' },
+      { n: '30%', label: 'da comida produzida vai para o lixo',          tone: 'warm'   },
+      { n: '1/3', label: 'do desperdício acontece em casa',               tone: 'red'    },
+      { n: '8%',  label: 'das emissões globais vêm desse desperdício',   tone: 'indigo' },
     ],
     tips: [
       { n: '01', title: 'Planeje o cardápio da semana.', body: 'Cardápio + lista de compras = menos compra por impulso e menos desperdício.' },
-      { n: '02', title: 'Cascas e talos viram comida.', body: 'Use cascas em sucos, talos em refogados, sementes torradas em saladas.' },
+      { n: '02', title: 'Cascas e talos viram comida.',  body: 'Use cascas em sucos, talos em refogados, sementes torradas em saladas.' },
       { n: '03', title: 'Composte os restos orgânicos.', body: 'Uma composteira doméstica devolve nutrientes ao solo em vez de lotar aterros.' },
-      { n: '04', title: 'Congele antes de estragar.', body: 'Frutas maduras viram smoothie; pão amanhecido vira torrada — congele a tempo.' },
+      { n: '04', title: 'Congele antes de estragar.',    body: 'Frutas maduras viram smoothie; pão amanhecido vira torrada — congele a tempo.' },
     ],
   },
   eletronicos: {
@@ -38,15 +38,15 @@ const CATEGORIA_DATA = {
     label: 'Eletrônicos',
     sub: 'Descarte correto e vida útil mais longa',
     stats: [
-      { n: '62Mt', label: 'de e-lixo produzidos no mundo em 2024', tone: 'warm' },
-      { n: '22%', label: 'apenas é coletado formalmente', tone: 'red' },
-      { n: '+5x', label: 'mais valor recuperado quando reciclado', tone: 'indigo' },
+      { n: '62Mt', label: 'de e-lixo produzidos no mundo em 2024', tone: 'warm'   },
+      { n: '22%',  label: 'apenas é coletado formalmente',          tone: 'red'    },
+      { n: '+5x',  label: 'mais valor recuperado quando reciclado', tone: 'indigo' },
     ],
     tips: [
-      { n: '01', title: 'Conserte antes de trocar.', body: 'Bateria, tela e conector são as falhas mais comuns — quase todas têm conserto.' },
-      { n: '02', title: 'Doe ou venda o que não usa.', body: 'O celular antigo na gaveta tem mais valor circulando do que parado.' },
-      { n: '03', title: 'Encontre um ecoponto certificado.', body: 'Pilhas, baterias e eletrônicos precisam de descarte específico — nunca lixo comum.' },
-      { n: '04', title: 'Compre refurbished.', body: 'Aparelhos recondicionados custam menos e geram metade do impacto de carbono.' },
+      { n: '01', title: 'Conserte antes de trocar.',          body: 'Bateria, tela e conector são as falhas mais comuns — quase todas têm conserto.' },
+      { n: '02', title: 'Doe ou venda o que não usa.',         body: 'O celular antigo na gaveta tem mais valor circulando do que parado.' },
+      { n: '03', title: 'Encontre um ecoponto certificado.',   body: 'Pilhas, baterias e eletrônicos precisam de descarte específico — nunca lixo comum.' },
+      { n: '04', title: 'Compre refurbished.',                 body: 'Aparelhos recondicionados custam menos e geram metade do impacto de carbono.' },
     ],
   },
   embalagens: {
@@ -54,15 +54,15 @@ const CATEGORIA_DATA = {
     label: 'Embalagens',
     sub: 'Reutilize antes de jogar fora',
     stats: [
-      { n: '40%', label: 'do plástico produzido é descartável', tone: 'warm' },
-      { n: '9%', label: 'apenas é efetivamente reciclado', tone: 'red' },
-      { n: '500a', label: 'tempo de decomposição do PET', tone: 'indigo' },
+      { n: '40%',  label: 'do plástico produzido é descartável',  tone: 'warm'   },
+      { n: '9%',   label: 'apenas é efetivamente reciclado',       tone: 'red'    },
+      { n: '500a', label: 'tempo de decomposição do PET',          tone: 'indigo' },
     ],
     tips: [
       { n: '01', title: 'Leve sua sacola retornável.', body: 'Uma ecobag de tecido substitui em média 700 sacolas plásticas por ano.' },
-      { n: '02', title: 'Reuse potes de vidro.', body: 'Conservas viram porta-grãos, vasos, copos — vidro é eterno se cuidado.' },
-      { n: '03', title: 'Prefira granel.', body: 'Comprar a granel reduz embalagem e dá pra ajustar a quantidade exata.' },
-      { n: '04', title: 'Separe para reciclagem.', body: 'Lave rapidamente, deixe secar e separe por tipo: vidro, plástico, papel, metal.' },
+      { n: '02', title: 'Reuse potes de vidro.',       body: 'Conservas viram porta-grãos, vasos, copos — vidro é eterno se cuidado.' },
+      { n: '03', title: 'Prefira granel.',              body: 'Comprar a granel reduz embalagem e dá pra ajustar a quantidade exata.' },
+      { n: '04', title: 'Separe para reciclagem.',     body: 'Lave rapidamente, deixe secar e separe por tipo: vidro, plástico, papel, metal.' },
     ],
   },
 };
@@ -113,13 +113,12 @@ async function carregarDicasApi(slug) {
   try {
     const dicas = await api.dicas.listar(categoria_id);
     if (!dicas?.length) return null;
-    return dicas
-      .map((d, i) => ({
-        id: d.id,
-        n: String(i + 1).padStart(2, '0'),
-        title: d.titulo,
-        body: d.descricao,
-      }));
+    return dicas.map((d, i) => ({
+      id: d.id,
+      n: String(i + 1).padStart(2, '0'),
+      title: d.titulo,
+      body: d.descricao,
+    }));
   } catch {
     return null;
   }
@@ -166,11 +165,12 @@ function renderTips(tips) {
 
     btn.addEventListener('click', async () => {
       if (!estaLogado()) { showMsg('⚠ Faça login para salvar dicas nos favoritos.'); return; }
-      if (!t.id)         { showMsg('⚠ Servidor offline. Inicie o servidor para salvar dicas.'); return; }
+      if (!t.id)         { showMsg('⚠ Esta dica não pode ser salva.'); return; }
 
       const isSaved = savedIds.has(t.id);
       btn.disabled = true;
-      const aplicarSalvo = (salvo) => {
+
+      const aplicarSalvo = salvo => {
         btn.classList.toggle('saved', salvo);
         btn.querySelector('span').textContent = salvo ? '★' : '☆';
         btn.setAttribute('aria-label', salvo ? 'Dica salva' : 'Salvar dica');
@@ -178,6 +178,7 @@ function renderTips(tips) {
         salvo ? savedIds.add(t.id) : savedIds.delete(t.id);
         updateSavedCount();
       };
+
       try {
         if (isSaved) { await api.favoritos.remover(t.id); }
         else         { await api.favoritos.adicionar(t.id); }
@@ -212,7 +213,7 @@ async function renderPage(slug) {
   renderStats(data.stats);
 
   const apiTips = await carregarDicasApi(slug);
-  currentTips = apiTips?.length > 0
+  currentTips = apiTips?.length
     ? apiTips
     : data.tips.map(t => ({ id: 0, n: t.n, title: t.title, body: t.body }));
 
