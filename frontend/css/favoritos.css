@@ -1,6 +1,6 @@
 body {
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   background: var(--bg);
@@ -11,10 +11,8 @@ body {
 /* ---- Main ---- */
 .fav-main {
   flex: 1;
-  min-height: 0;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   padding: 0 var(--space-xl) 0;
   max-width: 1200px;
   width: 100%;
@@ -156,11 +154,8 @@ body {
   40%            { transform: scale(1);   opacity: 1;   }
 }
 
-/* ---- Grid wrapper (scroll) ---- */
+/* ---- Grid wrapper ---- */
 .fav-grid-wrapper {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
   padding-bottom: var(--space-xl);
   padding-right: 8px;
 }
